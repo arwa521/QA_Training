@@ -1,5 +1,5 @@
 const { test, expect } = require('@playwright/test');
-
+const LoginPage = require('./pages/LoginPage');
 test.describe('Login Tests', () => {
 
   test.beforeEach(async ({ page }) => {
@@ -11,9 +11,8 @@ test.describe('Login Tests', () => {
 
   // 1. Login with valid credentials
   test('Login successfully with valid credentials', async ({ page }) => {
-    await page.getByPlaceholder('Username').fill('standard_user');
-    await page.getByPlaceholder('Password').fill('secret_sauce');
-    await page.getByRole('button', { name: 'Login' }).click();
+    const loginPage = new LoginPage(page);
+    await loginPage.login('standard_user', 'secret_sauce');
 
     await expect(page).toHaveURL(/inventory.html/);
     await expect(page.getByText('Products')).toBeVisible();
@@ -21,9 +20,9 @@ test.describe('Login Tests', () => {
 
   // 2. Login with wrong password
   test('Login with wrong password', async ({ page }) => {
-    await page.getByPlaceholder('Username').fill('standard_user');
-    await page.getByPlaceholder('Password').fill('wrong_password');
-    await page.getByRole('button', { name: 'Login' }).click();
+    const loginPage = new LoginPage(page);
+
+    await loginPage.login('standard_user', 'wrong_password');
 
     await expect(
       page.getByText('Epic sadface: Username and password do not match any user in this service')
@@ -32,8 +31,8 @@ test.describe('Login Tests', () => {
 
   // 3. Login with empty password
   test('Login with empty password', async ({ page }) => {
-    await page.getByPlaceholder('Username').fill('standard_user');
-    await page.getByRole('button', { name: 'Login' }).click();
+    const loginPage = new LoginPage(page);
+await loginPage.login('standard_user', '');
 
     await expect(
       page.getByText('Epic sadface: Password is required')
@@ -42,9 +41,8 @@ test.describe('Login Tests', () => {
 
   // 4. Login with empty username
   test('Login with empty username', async ({ page }) => {
-    await page.getByPlaceholder('Password').fill('secret_sauce');
-    await page.getByRole('button', { name: 'Login' }).click();
-
+    const loginPage = new LoginPage(page);
+    await loginPage.login('', 'secret_sauce');
     await expect(
       page.getByText('Epic sadface: Username is required')
     ).toBeVisible();
@@ -52,8 +50,8 @@ test.describe('Login Tests', () => {
 
   // 5. Login with both fields empty
   test('Login with empty username and password', async ({ page }) => {
-    await page.getByRole('button', { name: 'Login' }).click();
-
+    const loginPage = new LoginPage(page);
+    await loginPage.login('', '');
     await expect(
       page.getByText('Epic sadface: Username is required')
     ).toBeVisible();
@@ -61,9 +59,9 @@ test.describe('Login Tests', () => {
 
   // 6. Login with locked out user
   test('Login with locked out user', async ({ page }) => {
-    await page.getByPlaceholder('Username').fill('locked_out_user');
-    await page.getByPlaceholder('Password').fill('secret_sauce');
-    await page.getByRole('button', { name: 'Login' }).click();
+    const loginPage = new LoginPage(page);
+
+await loginPage.login('locked_out_user', 'secret_sauce');
 
     await expect(
       page.getByText('Epic sadface: Sorry, this user has been locked out.')
