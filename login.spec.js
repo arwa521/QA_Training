@@ -1,5 +1,8 @@
+const { createUser } = require('./factories/userFactory');
+const users = require('./test-data/users');
 const { test, expect } = require('@playwright/test');
 const LoginPage = require('./pages/LoginPage');
+
 test.describe('Login Tests', () => {
 
   test.beforeEach(async ({ page }) => {
@@ -9,63 +12,80 @@ test.describe('Login Tests', () => {
     });
   });
 
-  // 1. Login with valid credentials
+  // 1. Valid credentials
   test('Login successfully with valid credentials', async ({ page }) => {
     const loginPage = new LoginPage(page);
-    await loginPage.login('standard_user', 'secret_sauce');
+
+    await loginPage.login(
+      users.standard.username,
+      users.standard.password
+    );
 
     await expect(page).toHaveURL(/inventory.html/);
     await expect(page.getByText('Products')).toBeVisible();
   });
 
-  // 2. Login with wrong password
-  test('Login with wrong password', async ({ page }) => {
+// Data-Driven Login Tests
+users.invalidCases.forEach((user) => {
+
+  test(`Login - ${user.name}`, async ({ page }) => {
+
     const loginPage = new LoginPage(page);
 
-    await loginPage.login('standard_user', 'wrong_password');
+    await loginPage.login(user.username, user.password);
 
     await expect(
-      page.getByText('Epic sadface: Username and password do not match any user in this service')
+      page.getByText(user.expectedMessage)
     ).toBeVisible();
+
   });
 
-  // 3. Login with empty password
+});
+
+  // 3. Empty password
   test('Login with empty password', async ({ page }) => {
     const loginPage = new LoginPage(page);
-await loginPage.login('standard_user', '');
+
+    await loginPage.login(users.standard.username, '');
 
     await expect(
       page.getByText('Epic sadface: Password is required')
     ).toBeVisible();
   });
 
-  // 4. Login with empty username
+  // 4. Empty username
   test('Login with empty username', async ({ page }) => {
     const loginPage = new LoginPage(page);
-    await loginPage.login('', 'secret_sauce');
+
+    await loginPage.login('', users.standard.password);
+
     await expect(
       page.getByText('Epic sadface: Username is required')
     ).toBeVisible();
   });
 
-  // 5. Login with both fields empty
+  // 5. Both fields empty
   test('Login with empty username and password', async ({ page }) => {
     const loginPage = new LoginPage(page);
+
     await loginPage.login('', '');
+
     await expect(
       page.getByText('Epic sadface: Username is required')
     ).toBeVisible();
   });
 
-  // 6. Login with locked out user
-  test('Login with locked out user', async ({ page }) => {
-    const loginPage = new LoginPage(page);
 
-await loginPage.login('locked_out_user', 'secret_sauce');
 
-    await expect(
-      page.getByText('Epic sadface: Sorry, this user has been locked out.')
-    ).toBeVisible();
-  });
+});
+test('User Factory should generate unique users', async () => {
+
+  const user1 = createUser();
+  const user2 = createUser();
+
+  console.log('User 1:', user1);
+  console.log('User 2:', user2);
+
+  expect(user1.username).not.toBe(user2.username);
 
 });

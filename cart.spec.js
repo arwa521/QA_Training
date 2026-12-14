@@ -1,56 +1,40 @@
-const { test, expect } = require('@playwright/test');
-const LoginPage = require('./pages/LoginPage');
-const ProductsPage = require('./pages/ProductsPage');
+const { test, expect } = require('./fixtures');
 const CartPage = require('./pages/CartPage');
 
 test.describe('Cart Tests', () => {
 
-  test.beforeEach(async ({ page }) => {
-    await page.goto('https://www.saucedemo.com/', {
-      waitUntil: 'domcontentloaded',
-      timeout: 60000
-    });
-
-    const loginPage = new LoginPage(page);
-    await loginPage.login('standard_user', 'secret_sauce');
-
-    const productsPage = new ProductsPage(page);
-    await productsPage.addProductToCart('Sauce Labs Backpack');
-    await productsPage.openCart();
-  });
-
   // 1. Cart should display added product
-  test('Cart should display added product', async ({ page }) => {
-    const cartPage = new CartPage(page);
+  test('Cart should display added product', async ({ cartPage }) => {
+    const cart = new CartPage(cartPage);
 
     await expect.poll(() =>
-      cartPage.isProductVisible('Sauce Labs Backpack')
+      cart.isProductVisible('Sauce Labs Backpack')
     ).toBe(true);
   });
 
   // 2. Cart should contain one item
-  test('Cart should contain one item', async ({ page }) => {
-    const cartPage = new CartPage(page);
+  test('Cart should contain one item', async ({ cartPage }) => {
+    const cart = new CartPage(cartPage);
 
-    expect(await cartPage.getCartItemsCount()).toBe(1);
+    expect(await cart.getCartItemsCount()).toBe(1);
   });
 
   // 3. Continue shopping
-  test('Continue shopping should return to products page', async ({ page }) => {
-    const cartPage = new CartPage(page);
+  test('Continue shopping should return to products page', async ({ cartPage }) => {
+    const cart = new CartPage(cartPage);
 
-    await cartPage.continueShopping();
+    await cart.continueShopping();
 
-    expect(await cartPage.isProductsPageVisible()).toBe(true);
+    expect(await cart.isProductsPageVisible()).toBe(true);
   });
 
   // 4. Checkout button should open checkout page
-  test('Checkout should open checkout page', async ({ page }) => {
-    const cartPage = new CartPage(page);
+  test('Checkout should open checkout page', async ({ cartPage }) => {
+    const cart = new CartPage(cartPage);
 
-    await cartPage.checkout();
+    await cart.checkout();
 
-    expect(await cartPage.isCheckoutPageVisible()).toBe(true);
+    expect(await cart.isCheckoutPageVisible()).toBe(true);
   });
 
 });
