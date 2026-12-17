@@ -10,9 +10,8 @@ const test = base.extend({
 
     const loginPage = new LoginPage(page);
 
-    await page.goto('https://www.saucedemo.com/', {
-      waitUntil: 'domcontentloaded',
-      timeout: 60000
+    await page.goto('/', {
+      waitUntil: 'domcontentloaded'
     });
 
     await loginPage.login(
