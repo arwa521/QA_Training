@@ -16,7 +16,7 @@ test.describe('Cart Tests', () => {
   test('Cart should contain one item', async ({ cartPage }) => {
     const cart = new CartPage(cartPage);
 
-    expect(await cart.getCartItemsCount()).toBe(1);
+    await expect(cart.cartItems).toHaveCount(1);
   });
 
   // 3. Continue shopping
