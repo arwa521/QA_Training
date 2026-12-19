@@ -4,7 +4,10 @@ module.exports = defineConfig({
   timeout: 60000,
   retries: 1,
   workers: 1,
-
+  reporter: [
+    ['list'],
+    ['html', { outputFolder: 'playwright-report', open: 'never' }]
+  ],
   use: {
     baseURL: 'https://www.saucedemo.com',
     headless: !!process.env.CI,
