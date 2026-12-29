@@ -1,13 +1,19 @@
 {
   "name": "qa_training",
   "version": "1.0.0",
-  "description": "",
-  "main": "qa-practice.js",
+  "description": "Playwright Automation Testing Project",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "npx playwright test",
+    "test:chromium": "npx playwright test --project=chromium",
+    "test:headed": "npx playwright test --headed",
+    "test:report": "npx playwright show-report"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "QA",
+    "Playwright",
+    "Automation Testing"
+  ],
+  "author": "Arwa",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {

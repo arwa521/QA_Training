@@ -128,7 +128,7 @@ expect(data).toHaveProperty('userId');
         }
       }
     );
-  
+   
     expect(response.status()).toBe(400);
   
     const data = await response.json();

@@ -6,10 +6,13 @@ const LoginPage = require('./pages/LoginPage');
 test.describe('Login Tests', () => {
 
   test.beforeEach(async ({ page }) => {
+  
     await page.goto('https://www.saucedemo.com/', {
       waitUntil: 'domcontentloaded',
-      timeout: 60000
+      timeout: 20000
     });
+  
+   
   });
 
   // 1. Valid credentials
