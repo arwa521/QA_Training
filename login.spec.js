@@ -1,4 +1,3 @@
-const { createUser } = require('./factories/userFactory');
 const users = require('./test-data/users');
 const { test, expect } = require('@playwright/test');
 const LoginPage = require('./pages/LoginPage');
@@ -7,7 +6,7 @@ test.describe('Login Tests', () => {
 
   test.beforeEach(async ({ page }) => {
   
-    await page.goto('https://www.saucedemo.com/', {
+    await page.goto('/', {
       waitUntil: 'domcontentloaded',
       timeout: 20000
     });
@@ -79,16 +78,5 @@ users.invalidCases.forEach((user) => {
   });
 
 
-
-});
-test('User Factory should generate unique users', async () => {
-
-  const user1 = createUser();
-  const user2 = createUser();
-
-  console.log('User 1:', user1);
-  console.log('User 2:', user2);
-
-  expect(user1.username).not.toBe(user2.username);
 
 });

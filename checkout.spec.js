@@ -45,6 +45,7 @@ test.describe('Checkout Tests', () => {
 
     await checkoutPage.continue();
     await checkoutPage.finish();
+    await expect(cartPage).toHaveURL(/checkout-complete.html/);
 
     await expect(checkoutPage.completeHeader)
       .toHaveText('Thank you for your order!');

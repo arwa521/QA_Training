@@ -7,9 +7,9 @@ test.describe('Cart Tests', () => {
   test('Cart should display added product', async ({ cartPage }) => {
     const cart = new CartPage(cartPage);
 
-    await expect.poll(() =>
+    await expect(
       cart.isProductVisible('Sauce Labs Backpack')
-    ).toBe(true);
+    ).toBeVisible();
   });
 
   // 2. Cart should contain one item
@@ -25,7 +25,7 @@ test.describe('Cart Tests', () => {
 
     await cart.continueShopping();
 
-    expect(await cart.isProductsPageVisible()).toBe(true);
+    await expect(cartPage).toHaveURL(/inventory.html/);
   });
 
   // 4. Checkout button should open checkout page
@@ -34,7 +34,7 @@ test.describe('Cart Tests', () => {
 
     await cart.checkout();
 
-    expect(await cart.isCheckoutPageVisible()).toBe(true);
+    await expect(cartPage).toHaveURL(/checkout-step-one.html/);
   });
 
 });

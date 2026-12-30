@@ -23,10 +23,10 @@ class CartPage {
     }
   
     // Cart Validations
-    async isProductVisible(name) {
-      return await this.cartItems.filter({
+    isProductVisible(name) {
+      return this.cartItems.filter({
         hasText: name
-      }).isVisible();
+      });
     }
   
     async isCartPageVisible() {

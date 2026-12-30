@@ -14,7 +14,7 @@ test.describe('Products Tests', () => {
   test('Products count should be 6', async ({ loggedInPage }) => {
     const productsPage = new ProductsPage(loggedInPage);
 
-    expect(await productsPage.getProductsCount()).toBe(6);
+    await expect(productsPage.getProductsCount()).toHaveCount(6);
   });
 
   // 3. Add product to cart

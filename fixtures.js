@@ -19,7 +19,10 @@ const test = base.extend({
       users.standard.password
     );
 
-    await page.locator('.inventory_item').first().waitFor();
+    await page.locator('.inventory_item').first().waitFor({
+      state: 'visible',
+      timeout: 10000
+    });
 
     await use(page);
   },

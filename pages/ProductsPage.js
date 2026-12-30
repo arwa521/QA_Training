@@ -11,8 +11,8 @@ class ProductsPage {
     }
   
     // Get products count
-    async getProductsCount() {
-      return await this.products.count();
+    getProductsCount() {
+      return this.products;
     }
   
     // Get product by name
