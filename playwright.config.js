@@ -1,6 +1,7 @@
 const { defineConfig, devices } = require('@playwright/test');
 
 module.exports = defineConfig({
+  testIgnore: process.env.CI ? '**/db.spec.js' : undefined,
   timeout: 60000,
   retries: 1,
   workers: 1,

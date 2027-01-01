@@ -18,5 +18,9 @@
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.65.2"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "mysql2": "^3.27.0"
   }
 }
